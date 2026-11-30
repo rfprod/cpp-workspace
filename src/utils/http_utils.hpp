@@ -31,7 +31,7 @@ class HttpException : public std::runtime_error {
     /**
      * The HTTP status code that triggered the exception.
      */
-    long status_code;
+    long _status_code;
 
   public:
     /**
@@ -49,7 +49,7 @@ class HttpException : public std::runtime_error {
      * @endcode
      */
     HttpException(long status_code, const std::string& url)
-        : std::runtime_error(std::format("HTTP {}: {}", status_code, url)), status_code(status_code) {
+        : std::runtime_error(std::format("HTTP {}: {}", status_code, url)), _status_code(status_code) {
     }
 
     /**
@@ -70,6 +70,6 @@ class HttpException : public std::runtime_error {
      * @endcode
      */
     long get_status_code() const {
-        return status_code;
+        return this->_status_code;
     }
 };

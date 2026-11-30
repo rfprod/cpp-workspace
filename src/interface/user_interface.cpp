@@ -299,7 +299,7 @@ void UserInterface::print_model_list_noninteractive(const std::vector<std::strin
 void UserInterface::select_model(const std::vector<std::string>& models, std::string* model) {
     int index{};
 
-    if (models.size() == 0) {
+    if ((int) models.size() == 0) {
         this->print_error("There are no available models to select from.\n");
         this->end_session(EXIT_FAILURE);
     }
@@ -331,7 +331,7 @@ void UserInterface::select_model(const std::vector<std::string>& models, std::st
 
     index = stoi(std::string(this->backend->get_input_buffer()));
 
-    if (index < 0 || index >= models.size()) {
+    if (index < 0 || index >= (int) models.size()) {
         std::string message = std::format("Model index {} does not exist.\n", index);
         this->print_error(message);
         this->select_model(models, model);
@@ -361,15 +361,15 @@ void UserInterface::select_model_noninteractive(const std::vector<std::string>& 
     int index{};
     int read_result{};
 
-    if (models.size() == 0) {
+    if ((int) models.size() == 0) {
         UserInterface::print_error_noninteractive("There are no available models to select from.\n");
         if (auto ui = instance.lock()) {
             ui->end_session(EXIT_FAILURE);
         }
     }
 
-    while (read_result != 1 || index < 0 || index >= models.size()) {
-        if (index < 0 || index >= models.size()) {
+    while (read_result != 1 || index < 0 || index >= (int) models.size()) {
+        if (index < 0 || index >= (int) models.size()) {
             UserInterface::print_error_noninteractive(std::format("Model index {} does not exist.\n", index));
         }
         UserInterface::print_message_noninteractive("Model index: ");
