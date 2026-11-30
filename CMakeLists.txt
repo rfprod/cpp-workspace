@@ -55,6 +55,22 @@ target_include_directories(cpp-workspace-core
 add_executable(cpp-workspace-app src/main.cpp)
 target_link_libraries(cpp-workspace-app PRIVATE cpp-workspace-core)
 
+target_compile_options(cpp-workspace-app PRIVATE
+    $<$<CXX_COMPILER_ID:GNU>:-Wall -Wextra -Wpedantic -Wconversion -Wshadow>
+    $<$<CXX_COMPILER_ID:Clang>:-Wall -Wextra -Wpedantic -Wconversion -Wshadow>
+    $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
+)
+
+target_compile_options(cpp-workspace-app PRIVATE
+    $<$<AND:$<CONFIG:Debug>,$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>>:-g -O0>
+    $<$<AND:$<CONFIG:Debug>,$<CXX_COMPILER_ID:MSVC>>:/Zi /Od /RTC1>
+)
+
+target_compile_options(cpp-workspace-app PRIVATE
+    $<$<AND:$<CONFIG:Release>,$<OR:$<CXX_COMPILER_ID:GNU>,$<CXX_COMPILER_ID:Clang>>>:-O3>
+    $<$<AND:$<CONFIG:Release>,$<CXX_COMPILER_ID:MSVC>>:/O2>
+)
+
 find_package(fmt REQUIRED)
 find_package(CURL REQUIRED)
 find_package(nlohmann_json REQUIRED)
