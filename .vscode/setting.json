@@ -49,6 +49,8 @@
   "C_Cpp.default.cStandard": "gnu23",
   "C_Cpp.default.compileCommands": "${workspaceFolder}/build/Release/compile_commands.json",
   "C_Cpp.intelliSenseEngine": "Tag Parser",
+  "python.venvPath": "~/py312-conan-venv",
+  "python.analysis.typeCheckingMode": "standard",
   "files.defaultLanguage": "cpp",
   "files.hotExit": "onExit",
   "yaml.format.enable": true,
