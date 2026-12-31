@@ -76,7 +76,7 @@ jobs:
         if: steps.shelltools-changed.outputs.change == 'true'
         run: |
           sudo apt-get install -y shellcheck
-          shellcheck tools/shell/*.sh tools/shell/utils/*.sh
+          find ./tools -type f -name '*.sh' -print0 | xargs -0 -r shellcheck
 
       - name: Install C++ compiler and build tools
         if: ${{ steps.src-changed.outputs.change == 'true' || steps.deps-changed.outputs.change == 'true' }}
